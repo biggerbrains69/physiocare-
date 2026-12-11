@@ -730,6 +730,192 @@
     .b2w-text p { color: var(--ink-2); }
     .b2w-nav { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
 
+    /* ---------- Physio playground ---------- */
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .play { background: var(--night); color: #fff; position: relative; overflow: hidden; isolation: isolate; }
+    .play::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background:
+      radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.3px) 0 0 / 22px 22px,
+      radial-gradient(55% 45% at 88% 0%, rgba(49,72,188,.6), transparent 70%),
+      radial-gradient(45% 40% at 0% 100%, rgba(242,169,59,.16), transparent 70%); }
+    .play .h2 { color: #fff; }
+    .play .lede { color: #C3CBEE; }
+    .pg-grid { display: grid; gap: 18px; }
+    @media (min-width: 1000px) { .pg-grid { grid-template-columns: minmax(0, 1.22fr) minmax(0, .78fr); gap: 22px; align-items: start; } .sp { grid-column: 1 / -1; } }
+    .pg-card { background: rgba(23,32,90,.72); border: 1px solid rgba(175,192,255,.16); border-radius: 28px; padding: clamp(16px, 2.6vw, 26px); min-width: 0; }
+    .pg-card h3 { font-stretch: 80%; font-weight: 800; font-size: clamp(1.8rem, 3.2vw, 2.2rem); line-height: 1; letter-spacing: -.01em; }
+    .pg-sub { color: #AEB8E6; font-size: .96rem; margin-top: 6px; }
+
+    /* Steady! */
+    .st-head { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+    .st-hud { flex: none; text-align: right; }
+    .st-time { display: block; font-stretch: 78%; font-weight: 800; font-size: 2.6rem; line-height: .85; color: var(--mari-2); font-variant-numeric: tabular-nums; }
+    .st-time small { font-size: .5em; margin-left: 2px; color: #C9D0EA; }
+    .st-best { display: block; margin-top: 6px; font-size: .86rem; color: #AEB8E6; }
+    .st-best b { color: #fff; }
+    .st-level { display: inline-block; margin-bottom: 12px; padding: 6px 13px; border-radius: 999px; background: var(--mari-2); color: var(--ink); font-weight: 700; font-size: .92rem; }
+    .st-level.st-pop { animation: stPop .55s var(--ease); }
+    @keyframes stPop { 0% { transform: scale(.82); } 55% { transform: scale(1.1); } 100% { transform: none; } }
+    .st-stage { position: relative; aspect-ratio: 16 / 10.5; border-radius: 20px; overflow: hidden; background: radial-gradient(90% 80% at 50% 18%, #26337F, #0D1336 76%); border: 1px solid rgba(175,192,255,.16); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+    @media (max-width: 640px) { .st-stage { aspect-ratio: 1 / 1.04; } }
+    .st-stage.playing { touch-action: none; cursor: pointer; }
+    .st-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .st-screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 18px; text-align: center; background: rgba(13,19,54,.74); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+    .st-screen[hidden] { display: none; }
+    .st-screen p { color: #C9D0EA; max-width: 32ch; font-size: .98rem; }
+    .st-screen .st-screen-title { color: #fff; font-stretch: 78%; font-weight: 800; font-size: clamp(1.9rem, 4.4vw, 2.5rem); line-height: 1; max-width: none; }
+    .st-screen .st-keys { font-size: .84rem; color: #8E99CC; }
+    .st-screen .st-final { color: var(--mari-2); font-stretch: 76%; font-weight: 800; font-size: clamp(3rem, 9vw, 4.6rem); line-height: .85; }
+    .st-screen .st-rank { color: #fff; font-weight: 800; font-size: 1.25rem; }
+    .st-screen .st-bestline { font-size: .92rem; }
+    .st-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
+    .st-actions .btn { min-height: 48px; }
+    .st-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .st-pad { min-height: 58px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 16px; border: 1.5px solid rgba(175,192,255,.26); background: rgba(255,255,255,.06); color: #fff; font: inherit; font-weight: 700; font-size: 1.02rem; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; transition: background-color .15s, border-color .15s, color .15s, transform .1s; }
+    .st-pad svg { width: 22px; height: 22px; flex: none; }
+    .st-pad:hover { border-color: var(--mari-2); }
+    .st-pad.on { background: var(--mari); border-color: var(--mari); color: var(--ink); transform: scale(.97); }
+    .st-tilt { display: flex; align-items: center; gap: 10px; margin-top: 12px; color: #C9D0EA; font-size: .96rem; cursor: pointer; }
+    .st-tilt[hidden] { display: none; }
+    .st-tilt input { width: 20px; height: 20px; accent-color: var(--mari); }
+    .st-tip { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; color: #C9D0EA; font-size: .96rem; }
+    .st-tip svg { width: 20px; height: 20px; flex: none; margin-top: 2px; color: var(--mari-2); }
+    .st-book { margin-top: 10px; padding: 4px 0; border: 0; background: none; color: var(--mari-2); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; }
+    .st-book[hidden] { display: none; }
+
+    /* Myth or fact */
+    .mf-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 14px 0 12px; font-size: .92rem; color: #AEB8E6; font-variant-numeric: tabular-nums; }
+    .mf-score { color: #fff; font-weight: 700; }
+    .mf-streak { color: var(--mari-2); font-weight: 800; }
+    .mf-deck { position: relative; display: grid; min-height: 310px; }
+    .mf-card { grid-area: 1 / 1; position: relative; display: flex; flex-direction: column; justify-content: center; gap: 12px; min-height: 310px; padding: 24px 22px; border-radius: 22px; background: #fff; color: var(--ink); box-shadow: 0 30px 50px -30px rgba(0,0,0,.7); }
+    .mf-back1 { transform: translateY(12px) scale(.95); opacity: .5; }
+    .mf-back2 { transform: translateY(24px) scale(.9); opacity: .25; }
+    .mf-top { touch-action: pan-y; cursor: grab; transition: transform .28s var(--ease); -webkit-tap-highlight-color: transparent; }
+    .mf-top.dragging { transition: none; cursor: grabbing; }
+    .mf-top:focus-visible { outline: 3px solid var(--mari); outline-offset: 3px; }
+    .mf-q { font-stretch: 84%; font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 1.8rem); line-height: 1.12; text-wrap: balance; }
+    .mf-hint { font-size: .9rem; color: var(--muted); }
+    .mf-stamp { position: absolute; top: 18px; padding: 3px 12px; border: 3px solid currentColor; border-radius: 10px; font-weight: 800; font-size: 1.25rem; pointer-events: none; }
+    .mf-stamp-fact { right: 18px; color: var(--wa-deep); opacity: var(--fact, 0); transform: rotate(-12deg); }
+    .mf-stamp-myth { left: 18px; color: var(--danger); opacity: var(--myth, 0); transform: rotate(12deg); }
+    .mf-card.revealed { cursor: default; }
+    .mf-card.right { box-shadow: inset 0 7px 0 var(--wa), 0 30px 50px -30px rgba(0,0,0,.7); }
+    .mf-card.wrong { box-shadow: inset 0 7px 0 var(--danger), 0 30px 50px -30px rgba(0,0,0,.7); }
+    .mf-verdict { font-weight: 800; font-size: 1.2rem; }
+    .right .mf-verdict { color: var(--wa-deep); }
+    .wrong .mf-verdict { color: var(--danger); }
+    .mf-card .mf-small { font-size: 1.12rem; color: var(--ink-2); }
+    .mf-exp { color: var(--ink-2); }
+    .mf-next { align-self: flex-start; margin-top: 4px; }
+    .mf-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .mf-btns .btn { min-height: 56px; color: #fff; font-size: 1.1rem; font-weight: 700; }
+    .mf-btns .btn svg { width: 20px; height: 20px; }
+    .mf-btns .btn:disabled { opacity: .4; cursor: default; transform: none; }
+    .mf-myth { background: var(--danger); }
+    .mf-myth:not(:disabled):hover { background: #8F1C13; }
+    .mf-fact { background: var(--wa-deep); }
+    .mf-fact:not(:disabled):hover { background: #09552C; }
+    .mf-end { align-items: center; text-align: center; }
+    .mf-endscore { font-stretch: 76%; font-weight: 800; font-size: 4rem; line-height: .85; color: var(--ink-2); }
+    .mf-endscore b { color: var(--blue); }
+    .mf-rank { font-weight: 800; font-size: 1.35rem; color: var(--mari-ink); }
+    .mf-endbtns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 4px; }
+
+    /* Spin a move */
+    .sp { display: grid; gap: 20px; align-items: center; }
+    @media (min-width: 760px) { .sp { grid-template-columns: 1fr 1fr; column-gap: 32px; } .sp-safe { grid-column: 1 / -1; } }
+    .sp-slot { position: relative; height: 124px; margin: 16px 0 14px; overflow: hidden; border: 3px solid var(--mari); border-radius: 20px; background: var(--night); }
+    .sp-slot::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(var(--night), rgba(13,19,54,0) 30%, rgba(13,19,54,0) 70%, var(--night)); }
+    .sp-slot::after { content: ""; position: absolute; left: 10px; right: 10px; top: 27px; height: 64px; z-index: 1; pointer-events: none; border-block: 1px solid rgba(242,169,59,.35); }
+    .sp-reel { margin: 0; padding: 0; list-style: none; will-change: transform; transform: translateY(27px); }
+    .sp-reel li { height: 64px; display: flex; align-items: center; justify-content: center; padding: 0 12px; color: #fff; font-stretch: 80%; font-weight: 800; font-size: clamp(1.45rem, 3.4vw, 1.8rem); white-space: nowrap; }
+    .sp-reel.blur li { filter: blur(1.6px); }
+    .sp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+    .sp-row .btn { min-width: 150px; }
+    .sp-count { color: #AEB8E6; font-size: .96rem; }
+    .sp-count b { color: var(--mari-2); font-size: 1.2rem; }
+    .sp-card { padding: 20px; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(175,192,255,.18); }
+    .sp-card.sp-pop { animation: stPop .5s var(--ease); }
+    .sp-tag { display: inline-block; padding: 4px 11px; border-radius: 999px; background: var(--sky); color: var(--ink); font-weight: 700; font-size: .82rem; }
+    .sp-card h4 { margin: 10px 0 8px; font-stretch: 80%; font-weight: 800; font-size: 1.9rem; line-height: 1; }
+    .sp-how { color: #E5EAFC; }
+    .sp-why { margin-top: 6px; color: #AEB8E6; font-size: .95rem; }
+    .sp-run { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+    .sp-ring { position: relative; width: 64px; height: 64px; flex: none; }
+    .sp-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .sp-ring circle { fill: none; stroke-width: 6; }
+    .sp-ring .bg { stroke: rgba(255,255,255,.12); }
+    .sp-ring .fg { stroke: var(--mari); stroke-linecap: round; transition: stroke-dashoffset .1s linear; }
+    .sp-ring span { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+    .sp-safe { color: #8E99CC; font-size: .86rem; }
+
+    /* ---------- Trivia ticker ---------- */
+    .ticker { position: fixed; left: 0; right: 0; bottom: calc(71px + env(safe-area-inset-bottom)); z-index: 58; height: 38px; display: flex; align-items: stretch; background: var(--night); color: #E5EAFC; border-top: 2px solid var(--mari); box-shadow: 0 -12px 24px -18px rgba(13,19,54,.7); animation: tkIn .5s var(--ease) both; }
+    .ticker[hidden] { display: none; }
+    @keyframes tkIn { from { transform: translateY(110%); } }
+    body.has-ticker { padding-bottom: calc(76px + 38px + env(safe-area-inset-bottom)); }
+    @media (min-width: 960px) {
+      .ticker { bottom: 0; height: 42px; }
+      body.has-ticker { padding-bottom: 42px; }
+      body.has-ticker .fab { bottom: 66px; }
+    }
+    .tk-label { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px 0 13px; border: 0; background: var(--mari); color: var(--ink); font: inherit; font-weight: 800; font-size: .88rem; white-space: nowrap; cursor: pointer; }
+    .tk-label svg { width: 17px; height: 17px; }
+    .tk-label:hover { background: var(--mari-2); }
+    .tk-view { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 26px, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(90deg, transparent, #000 26px, #000 calc(100% - 26px), transparent); }
+    .tk-track { display: flex; width: max-content; height: 100%; animation: tkMove 600s linear infinite; }
+    .tk-set { display: flex; align-items: center; flex: none; }
+    @keyframes tkMove { to { transform: translateX(-50%); } }
+    .ticker.paused .tk-track, .ticker.held .tk-track, .ticker:has(.tk-fact:focus-visible) .tk-track { animation-play-state: paused; }
+    @media (hover: hover) { .tk-view:hover .tk-track { animation-play-state: paused; } }
+    .tk-fact { height: 100%; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; font-size: .94rem; font-weight: 500; white-space: nowrap; cursor: pointer; }
+    .tk-fact:hover { color: var(--mari-2); }
+    .tk-fact:focus-visible { outline: 2px solid var(--mari-2); outline-offset: -4px; border-radius: 6px; }
+    .tk-sep { flex: none; width: 22px; height: 9px; margin: 0 14px; color: var(--mari); }
+    .tk-track.still { animation: none; width: auto; min-width: 0; padding-left: 14px; }
+    .tk-track.still .tk-fact { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .tk-track.still .tk-sep { display: none; }
+    .tk-btn { flex: none; width: 40px; display: grid; place-items: center; padding: 0; border: 0; border-left: 1px solid rgba(255,255,255,.1); background: none; color: #C9D0EA; cursor: pointer; }
+    .tk-btn:hover { color: var(--mari-2); }
+    .tk-btn svg { width: 16px; height: 16px; }
+    .tk-i-play, .tk-i-next, .ticker.paused .tk-i-pause, .ticker.still-mode .tk-i-pause { display: none; }
+    .ticker.paused .tk-i-play, .ticker.still-mode .tk-i-next { display: block; }
+    @media (max-width: 400px) { .tk-label { padding: 0 9px 0 10px; font-size: .84rem; } .tk-btn { width: 36px; } }
+
+    /* Fact card */
+    .dyk { position: fixed; z-index: 70; left: 50%; translate: -50% 0; bottom: calc(71px + 38px + 12px + env(safe-area-inset-bottom)); width: min(520px, calc(100% - 24px)); max-height: calc(100vh - 200px); overflow-y: auto; padding: 16px 18px 18px; border-radius: 22px; background: var(--night-2); color: #fff; border: 1px solid rgba(175,192,255,.22); box-shadow: 0 30px 60px -18px rgba(0,0,0,.65); animation: popUp .35s var(--ease); }
+    .dyk[hidden] { display: none; }
+    .dyk:focus { outline: none; }
+    @keyframes popUp { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+    @media (min-width: 960px) { .dyk { left: 24px; translate: none; bottom: 58px; } }
+    .dyk-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .dyk-tag { padding: 4px 11px; border-radius: 999px; background: var(--mari-2); color: var(--ink); font-weight: 800; font-size: .8rem; }
+    .dyk-count { color: #8E99CC; font-size: .84rem; font-variant-numeric: tabular-nums; }
+    .dyk-x { margin-left: auto; width: 38px; height: 38px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.08); color: #fff; cursor: pointer; }
+    .dyk-x:hover { background: rgba(255,255,255,.16); }
+    .dyk-x svg { width: 18px; height: 18px; }
+    .dyk-body.dyk-pop { animation: popUp .3s var(--ease); }
+    .dyk-text { font-stretch: 84%; font-weight: 700; font-size: clamp(1.35rem, 3vw, 1.6rem); line-height: 1.12; }
+    .dyk-detail { margin-top: 8px; color: #C9D0EA; }
+    .dyk-src { margin-top: 8px; color: #8E99CC; font-size: .84rem; }
+    .dyk-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+    /* Toast */
+    .toast { position: fixed; z-index: 75; left: 50%; translate: -50% 0; bottom: calc(71px + 14px + env(safe-area-inset-bottom)); width: min(460px, calc(100% - 24px)); padding: 14px 16px; border-radius: 18px; background: var(--ink); color: #fff; border: 1px solid rgba(175,192,255,.22); box-shadow: 0 24px 50px -16px rgba(0,0,0,.6); opacity: 0; transform: translateY(16px); transition: opacity .25s, transform .35s var(--ease); }
+    .toast[hidden] { display: none; }
+    .toast.in { opacity: 1; transform: none; }
+    body.has-ticker .toast { bottom: calc(71px + 38px + 14px + env(safe-area-inset-bottom)); }
+    @media (min-width: 960px) { .toast, body.has-ticker .toast { left: 24px; translate: none; bottom: 24px; } body.has-ticker .toast { bottom: 58px; } }
+    .toast p { font-size: .98rem; }
+    .toast-acts { display: flex; gap: 8px; margin-top: 10px; }
+    .toast-acts[hidden] { display: none; }
+
+    /* Bones */
+    .fx { position: fixed; inset: 0; z-index: 130; overflow: hidden; pointer-events: none; }
+    .fx-bone { position: absolute; left: 0; top: 0; }
+    .footer-egg { margin-top: 10px; font-size: .84rem; color: #7F89BD; }
+    .sp .btn:disabled { opacity: .45; cursor: default; transform: none; }
+
     .me-avatar, .avatar.photo { background-image: url("data:image/webp;base64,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"); }
 
     @media (prefers-reduced-motion: reduce) {
@@ -748,6 +934,8 @@
       <symbol id="i-phone" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.95.68l1.5 4.49a1 1 0 01-.5 1.21l-2.26 1.13a11.04 11.04 0 005.52 5.52l1.13-2.26a1 1 0 011.21-.5l4.49 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.47 0 .11 5.36.11 11.95c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 005.8 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.41zM12.07 21.8h-.01a9.87 9.87 0 01-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.86 9.86 0 01-1.52-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.44 9.85-9.89 9.85z"/></symbol>
       <symbol id="i-send" viewBox="0 0 24 24"><path fill="currentColor" d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.99.99 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></symbol>
+      <symbol id="i-bone" viewBox="0 0 40 16"><g fill="currentColor"><rect x="7" y="5" width="26" height="6" rx="3"/><circle cx="6" cy="4.6" r="4"/><circle cx="6" cy="11.4" r="4"/><circle cx="34" cy="4.6" r="4"/><circle cx="34" cy="11.4" r="4"/></g></symbol>
+      <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0012 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
       <symbol id="i-foot" viewBox="0 0 30 58"><g fill="currentColor"><circle cx="9.5" cy="6" r="4.2"/><circle cx="16.5" cy="4.6" r="3"/><circle cx="21.6" cy="6.4" r="2.6"/><circle cx="25.6" cy="9.6" r="2.2"/><circle cx="28" cy="13.8" r="1.9"/><path d="M15 13.5c7 0 11 6 10 15-.6 5-2.6 9-3.6 12.5-1.2 4.5-2.6 15-7.4 15-4.6 0-6.6-5.5-6.2-11 .3-3.6-1.4-7-2.3-13.5C4.6 19.5 8 13.5 15 13.5z"/></g></symbol>
     </defs>
@@ -768,6 +956,7 @@
       <nav class="nav" aria-label="Main">
         <a href="#neuro">Neuro rehab</a>
         <a href="#treatments">Pain &amp; joints</a>
+        <a href="#play">Play</a>
         <a href="#about">About</a>
         <a href="#visits">How it works</a>
         <a href="#faq">FAQ</a>
@@ -785,6 +974,7 @@
     <nav class="drawer" id="drawer" aria-label="Mobile">
       <a href="#neuro">Stroke, Parkinson’s, elderly &amp; bedridden care</a>
       <a href="#treatments">Knee, back &amp; joint pain</a>
+      <a href="#play">Play: balance game &amp; quizzes</a>
       <a href="#about">About Dr. Sagar</a>
       <a href="#visits">How a visit works</a>
       <a href="#faq">FAQ</a>
@@ -1299,6 +1489,100 @@
       </div>
     </section>
 
+    <!-- ==================== PLAYGROUND ==================== -->
+    <section class="section play" id="play" aria-labelledby="playTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="h2" id="playTitle">The physio playground</h2>
+          <p class="lede">Three quick games built on real physiotherapy. Test your balance, bust a few myths and take a 30-second move break.</p>
+        </div>
+
+        <div class="pg-grid">
+          <!-- Steady! balance game -->
+          <article class="pg-card st" id="steady" aria-labelledby="stTitle">
+            <div class="st-head">
+              <div>
+                <h3 id="stTitle">Steady!</h3>
+                <p class="pg-sub">A balance game that gets harder every 8 seconds.</p>
+              </div>
+              <div class="st-hud">
+                <span class="st-time"><b id="stTime">0.0</b><small>s</small></span>
+                <span class="st-best">Best <b id="stBest">–</b></span>
+              </div>
+            </div>
+            <p class="st-level" id="stLevel">Level 1: Feet together</p>
+            <div class="st-stage" id="stStage">
+              <canvas id="stCanvas" role="img" aria-label="Balance game. A figure stands on the floor and sways. Shift left or right to keep them upright."></canvas>
+              <div class="st-screen" id="stReady">
+                <p class="st-screen-title">Can you stay steady?</p>
+                <p>Shift left or right to stop the sway. Each level takes away a little help, just like real balance does.</p>
+                <button class="btn btn-mari" type="button" id="stStart">Start the game</button>
+                <p class="st-keys" id="stKeys">Use the ← and → keys, or hold either side.</p>
+              </div>
+              <div class="st-screen" id="stPaused" hidden>
+                <p class="st-screen-title">Paused</p>
+                <button class="btn btn-mari" type="button" id="stResume">Resume</button>
+              </div>
+              <div class="st-screen" id="stOver" hidden>
+                <p class="st-final"><b id="stFinal">0.0</b> s</p>
+                <p class="st-rank" id="stRank"></p>
+                <p class="st-bestline" id="stBestLine"></p>
+                <div class="st-actions">
+                  <button class="btn btn-mari" type="button" id="stAgain">Play again</button>
+                  <a class="btn btn-glass" id="stShare" href="https://wa.me/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>Challenge a friend</a>
+                </div>
+              </div>
+            </div>
+            <div class="st-controls">
+              <button class="st-pad" type="button" id="stLeft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Shift left</button>
+              <button class="st-pad" type="button" id="stRight">Shift right<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+            <label class="st-tilt" id="stTiltWrap" hidden><input type="checkbox" id="stTilt" /> Tilt your phone to play</label>
+            <div class="st-tip"><svg aria-hidden="true"><use href="#i-bulb"/></svg><p id="stTip" aria-live="polite">Balance uses three systems: your eyes, your inner ear and the sensors in your feet and joints. This game takes them away one by one.</p></div>
+            <button class="st-book" type="button" id="stBook" hidden>Worried about balance at home? Book a balance check</button>
+            <p class="sr-only" id="stSr" aria-live="assertive"></p>
+          </article>
+
+          <!-- Myth or fact -->
+          <article class="pg-card mf" id="myth" aria-labelledby="mfTitle">
+            <h3 id="mfTitle">Myth or fact?</h3>
+            <p class="pg-sub">Swipe right for fact, left for myth. Or use the buttons.</p>
+            <div class="mf-meta"><span id="mfProgress">1 of 10</span><span class="mf-score" id="mfScore">Score 0</span><span class="mf-streak" id="mfStreak"></span></div>
+            <div class="mf-deck" id="mfDeck"></div>
+            <div class="mf-btns">
+              <button class="btn mf-myth" type="button" id="mfMyth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Myth</button>
+              <button class="btn mf-fact" type="button" id="mfFact"><svg aria-hidden="true"><use href="#i-check"/></svg>Fact</button>
+            </div>
+            <p class="sr-only" id="mfSr" aria-live="polite"></p>
+          </article>
+
+          <!-- Spin a move -->
+          <article class="pg-card sp" id="spin" aria-labelledby="spTitle">
+            <div class="sp-left">
+              <h3 id="spTitle">Spin a 30-second move</h3>
+              <p class="pg-sub">Been sitting too long? Spin for a quick, gentle move you can do right now.</p>
+              <div class="sp-slot" aria-hidden="true"><ul class="sp-reel" id="spReel"></ul></div>
+              <div class="sp-row">
+                <button class="btn btn-mari" type="button" id="spSpin">Spin</button>
+                <p class="sp-count">Moves done today: <b id="spCount">0</b></p>
+              </div>
+            </div>
+            <div class="sp-card" id="spCard">
+              <span class="sp-tag" id="spTag">Ready when you are</span>
+              <h4 id="spName" aria-live="polite">Spin to get a move</h4>
+              <p class="sp-how" id="spHow">You’ll get one gentle move and a 30-second timer. Most work sitting down, and some work in bed too.</p>
+              <p class="sp-why" id="spWhy">Short movement breaks ease stiffness and get your blood moving.</p>
+              <div class="sp-run">
+                <div class="sp-ring" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="26"/><circle class="fg" id="spRing" cx="32" cy="32" r="26"/></svg><span id="spSec">30</span></div>
+                <button class="btn btn-glass" type="button" id="spGo">Start 30 seconds</button>
+              </div>
+            </div>
+            <p class="sp-safe">Move gently and within comfort. Stop if anything hurts or you feel dizzy, and hold something steady for standing moves.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== ABOUT ==================== -->
     <section class="section about" id="about" aria-labelledby="aboutTitle">
       <svg class="about-mark" viewBox="0 0 297 253" aria-hidden="true"><use href="#logo-path" fill="currentColor" /></svg>
@@ -1590,6 +1874,7 @@
             </div>
           </div>
           <p class="footer-meta">B.P.T. (VNSGU), GSCPT Reg. No. GPC-18857, Surat, Gujarat</p>
+          <p class="footer-egg">Psst: tap the logo above five times, or type “bones” on your keyboard.</p>
         </div>
         <div class="footer-links">
           <a href="tel:+919913610641"><span>Call</span>+91 99136 10641</a>
@@ -1603,6 +1888,42 @@
       </div>
     </div>
   </footer>
+
+  <div class="ticker" id="ticker" role="region" aria-label="Physiotherapy trivia" hidden>
+    <button class="tk-label" id="tkLabel" type="button" aria-label="Did you know? Open a random fact"><svg aria-hidden="true"><use href="#i-bulb"/></svg><span>Did you know?</span></button>
+    <div class="tk-view"><div class="tk-track" id="tkTrack"></div></div>
+    <button class="tk-btn" id="tkPause" type="button" aria-pressed="false" aria-label="Pause the facts">
+      <svg class="tk-i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      <svg class="tk-i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>
+      <svg class="tk-i-next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="tk-btn" id="tkClose" type="button" aria-label="Hide the facts bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+  </div>
+
+  <div class="dyk" id="dyk" role="dialog" aria-labelledby="dykText" aria-describedby="dykDetail" tabindex="-1" hidden>
+    <div class="dyk-top">
+      <span class="dyk-tag" id="dykTag"></span>
+      <span class="dyk-count" id="dykCount"></span>
+      <button class="dyk-x" id="dykClose" type="button" aria-label="Close fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="dyk-body">
+      <p class="dyk-text" id="dykText"></p>
+      <p class="dyk-detail" id="dykDetail"></p>
+      <p class="dyk-src">Source: <span id="dykSrc"></span></p>
+    </div>
+    <div class="dyk-actions">
+      <button class="btn btn-mari btn-sm" id="dykNext" type="button">Another fact</button>
+      <a class="btn btn-glass btn-sm" id="dykShare" href="https://wa.me/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>Share on WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <p id="toastMsg"></p>
+    <div class="toast-acts" id="toastActs" hidden></div>
+  </div>
+
+  <div class="fx" id="fx" aria-hidden="true"></div>
+
 
   <div class="dock">
     <a class="btn btn-call" href="tel:+919913610641">
@@ -2535,6 +2856,631 @@
       if (!chat.hidden) { if (e.key === 'Escape') { e.preventDefault(); closeChat(); } else if (e.key === 'Tab') trapTab(e, chatCard); return; }
       if (e.key === 'Escape' && drawer.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
     });
+
+    /* ================= Fun layer: shared helpers ================= */
+    var fxLayer = $('fx');
+    function siteUrl() { return /^https?:$/.test(location.protocol) ? location.origin + location.pathname : ''; }
+    function shareUrl(text) { var u = siteUrl(); return 'https://wa.me/?text=' + encodeURIComponent(text + (u ? '\n' + u : '')); }
+    function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } return null; }
+    function sess(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } return null; }
+    var BONE_COLORS = ['#F2A93B', '#F7C25E', '#FFFFFF', '#AFC0FF'];
+    function makeBone(i) {
+      var b = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      b.setAttribute('viewBox', '0 0 40 16'); b.setAttribute('class', 'fx-bone');
+      b.innerHTML = '<use href="#i-bone"/>'; b.style.color = BONE_COLORS[i % BONE_COLORS.length];
+      var size = 20 + Math.random() * 18; b.style.width = size + 'px'; b.style.height = (size * .4) + 'px';
+      fxLayer.appendChild(b); return b;
+    }
+    function boneBurst(x, y, n) {
+      if (reduceMotion || !fxLayer.animate) return;
+      for (var i = 0; i < (n || 24); i++) {
+        var b = makeBone(i), ang = (-165 + Math.random() * 150) * Math.PI / 180, v = 120 + Math.random() * 200;
+        var dx = Math.cos(ang) * v, dy = Math.sin(ang) * v, rot = Math.random() * 720 - 360;
+        var an = b.animate([
+          { transform: 'translate(' + x + 'px,' + y + 'px) rotate(0deg) scale(.3)', opacity: 1 },
+          { transform: 'translate(' + (x + dx * .7) + 'px,' + (y + dy * .7) + 'px) rotate(' + rot * .5 + 'deg) scale(1)', opacity: 1, offset: .45 },
+          { transform: 'translate(' + (x + dx) + 'px,' + (y + dy + 190) + 'px) rotate(' + rot + 'deg) scale(.9)', opacity: 0 }
+        ], { duration: 1300 + Math.random() * 700, easing: 'cubic-bezier(.2,.7,.3,1)' });
+        an.onfinish = (function (el) { return function () { el.remove(); }; })(b);
+      }
+    }
+    function boneRain(n) {
+      if (reduceMotion || !fxLayer.animate) return;
+      for (var i = 0; i < n; i++) {
+        var b = makeBone(i), x0 = Math.random() * innerWidth, x1 = x0 + Math.random() * 160 - 80, rot = Math.random() * 900 - 450;
+        var an = b.animate([
+          { transform: 'translate(' + x0 + 'px,-40px) rotate(0deg)' },
+          { transform: 'translate(' + x1 + 'px,' + (innerHeight + 40) + 'px) rotate(' + rot + 'deg)' }
+        ], { duration: 1800 + Math.random() * 1500, delay: Math.random() * 900, easing: 'cubic-bezier(.45,.05,.75,1)', fill: 'backwards' });
+        an.onfinish = (function (el) { return function () { el.remove(); }; })(b);
+      }
+    }
+    var toastEl = $('toast'), toastMsg = $('toastMsg'), toastActs = $('toastActs'), toastTimer = null;
+    function hideToast() {
+      clearTimeout(toastTimer); toastEl.classList.remove('in');
+      setTimeout(function () { if (!toastEl.classList.contains('in')) toastEl.hidden = true; }, 320);
+    }
+    function toast(msg, actions, ms) {
+      clearTimeout(toastTimer); toastMsg.textContent = msg; toastActs.innerHTML = '';
+      (actions || []).forEach(function (a) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-sm ' + (a.primary ? 'btn-mari' : 'btn-glass'); b.textContent = a.label;
+        b.addEventListener('click', function () { hideToast(); if (a.fn) a.fn(b); }); toastActs.appendChild(b);
+      });
+      toastActs.hidden = !(actions && actions.length);
+      toastEl.hidden = false; void toastEl.offsetWidth; toastEl.classList.add('in');
+      if (!actions || !actions.length) toastTimer = setTimeout(hideToast, ms || 4500);
+    }
+    function isTyping(el) { return el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable); }
+
+    /* ================= Trivia ================= */
+    var FACTS = [
+      { t: 'Bones', s: 'Babies are born with around 270 to 300 bones. Many fuse as we grow, leaving adults with 206.', d: 'Parts of the skull, spine and pelvis start as separate pieces and join together through childhood and the teenage years.', src: 'Human anatomy' },
+      { t: 'Bones', s: 'More than half of your 206 bones are in your hands and feet.', d: 'Each hand has 27 bones and each foot has 26. That’s 106 bones built for fine control and balance.', src: 'Human anatomy' },
+      { t: 'Bones', s: 'Bone is living tissue. About 10% of the adult skeleton is rebuilt every year.', d: 'Your body keeps breaking down old bone and laying down new bone. Weight-bearing exercise like walking helps keep it strong.', src: 'Bone physiology' },
+      { t: 'Bones', s: 'Your kneecap is the body’s largest sesamoid bone: a bone that sits inside a tendon.', d: 'It works like a pulley, helping your thigh muscle straighten the knee with less effort.', src: 'Human anatomy' },
+      { t: 'Bones', s: 'The hyoid bone in your neck is the only bone that doesn’t connect to another bone.', d: 'Muscles and ligaments hold it in place, and it helps with swallowing and speech.', src: 'Human anatomy' },
+      { t: 'Muscles', s: 'Your smallest muscle, the stapedius, is about 1 mm long and sits in your middle ear.', d: 'It steadies a tiny ear bone and helps protect your inner ear from very loud sounds.', src: 'Human anatomy' },
+      { t: 'Muscles', s: 'Your Achilles tendon is the thickest and strongest tendon in your body.', d: 'It links your calf muscles to your heel and handles big forces every time you walk, climb or jump.', src: 'Human anatomy' },
+      { t: 'Muscles', s: 'Your hamstrings are three muscles, not one.', d: 'Biceps femoris, semitendinosus and semimembranosus work together to bend the knee and extend the hip.', src: 'Human anatomy' },
+      { t: 'Strength', s: 'Early strength gains in the first weeks of training come mostly from your nervous system, not bigger muscles.', d: 'Your brain learns to switch on more muscle fibres, more efficiently. Muscle size catches up later.', src: 'Exercise physiology' },
+      { t: 'Strength', s: 'In 1990, frail adults aged 86 to 96 nearly tripled their leg strength in 8 weeks of strength training.', d: 'Strength gains averaged 174%. It’s never too late to get stronger.', src: 'Fiatarone et al., JAMA, 1990' },
+      { t: 'Knee', s: 'Knee cartilage has no blood supply. Movement helps feed it, which is why physios say “motion is lotion”.', d: 'Cartilage gets its nutrients from joint fluid, and loading and moving the joint helps that fluid move in and out.', src: 'Joint physiology' },
+      { t: 'Knee', s: 'Every 1 kg of weight lost takes about 4 kg of load off the knee with each step.', d: 'In a study of older adults with knee arthritis, each unit of weight lost cut knee forces by about four units per step. Over thousands of steps a day, that adds up.', src: 'Messier et al., Arthritis & Rheumatism, 2005' },
+      { t: 'Knee', s: 'Your knee carries about 2.5 times your body weight when you walk, and about 3.5 times going down stairs.', d: 'Sensors inside knee replacements measured average peak forces of about 261% of body weight when walking and 346% going downstairs.', src: 'Kutzner et al., Journal of Biomechanics, 2010' },
+      { t: 'Back', s: 'You’re slightly taller in the morning. Your spinal discs soak up fluid overnight and lose some during the day.', d: 'The difference is often around 1 to 2 cm, and most of it goes in the first few hours after you get up.', src: 'Spine imaging and height studies' },
+      { t: 'Back', s: 'Low back pain is the world’s leading cause of disability. It affected about 619 million people in 2020.', d: 'Most people have low back pain at some point. It’s also the condition where the most people could benefit from rehabilitation.', src: 'World Health Organization, 2023' },
+      { t: 'Back', s: 'Disc bulges show up on scans of people with no back pain: about 30% of 20-year-olds and 84% of 80-year-olds.', d: 'A scan finding isn’t always the cause of pain. That’s why a hands-on assessment matters as much as the report.', src: 'Brinjikji et al., AJNR, 2015' },
+      { t: 'Back', s: 'A walking programme nearly doubled the time people stayed free of a back pain flare-up.', d: 'In the 2024 WalkBack trial, people who walked regularly with physio guidance went a median of 208 days before a recurrence, compared with 112 days.', src: 'Pocovi et al., The Lancet, 2024' },
+      { t: 'Hands', s: 'Knuckle cracking doesn’t seem to cause arthritis. One doctor cracked only his left hand for 50 years to check.', d: 'Dr Donald Unger found no arthritis in either hand, and a study of 300 people found no link either. He won an Ig Nobel Prize for it in 2009.', src: 'Unger, Arthritis & Rheumatism, 1998' },
+      { t: 'Bedridden care', s: 'Just 10 days of bed rest made healthy older adults lose about 1 kg of leg muscle.', d: 'Their knee strength also dropped by about 16%. Moving early, even in bed, protects strength.', src: 'Kortebein et al., JAMA, 2007' },
+      { t: 'Bedridden care', s: 'Pressure sores usually develop slowly, but they can form in just a few hours.', d: 'Regular changes of position, skin checks and good cushioning help prevent them in people who can’t move much on their own.', src: 'NHS' },
+      { t: 'Bedridden care', s: 'Your calf muscles are called your “second heart”. When they squeeze, they pump blood back up from your legs.', d: 'That’s why ankle pumps are one of the first exercises for people in bed.', src: 'Circulation physiology' },
+      { t: 'Stroke', s: 'In an untreated stroke, about 1.9 million brain cells can be lost every minute.', d: 'That’s why BE FAST matters. At the first sign, call 108.', src: 'Saver, Stroke, 2006' },
+      { t: 'Stroke', s: 'About 1 in 4 adults over 25 will have a stroke in their lifetime.', d: 'Most strokes are linked to risk factors that can be managed, like high blood pressure.', src: 'World Stroke Organization' },
+      { t: 'Brain', s: 'Your brain can rewire itself after an injury. It’s called neuroplasticity, and repetition helps drive it.', d: 'Practising a movement many times helps the brain build and strengthen new pathways.', src: 'Neurorehabilitation research' },
+      { t: 'Parkinson’s', s: 'James Parkinson first described Parkinson’s in 1817 as “the shaking palsy”. World Parkinson’s Day, 11 April, is his birthday.', d: 'The symptoms he described are still used to recognise the condition today.', src: 'Parkinson’s UK' },
+      { t: 'Parkinson’s', s: 'A steady beat can help people with Parkinson’s take longer, steadier steps.', d: 'This is called rhythmic cueing. Try the beat tool in the Parkinson’s tab above.', src: 'Gait rehabilitation research' },
+      { t: 'Balance', s: 'Balance uses three systems: your eyes, your inner ear and the sensors in your feet and joints.', d: 'When one is weak, the others work harder. Balance training challenges all three.', src: 'Balance physiology' },
+      { t: 'Balance', s: 'Falls are the second leading cause of unintentional injury deaths worldwide.', d: 'Death rates are highest in adults over 60, but many falls can be prevented.', src: 'World Health Organization, 2021' },
+      { t: 'Balance', s: 'Exercise cuts the rate of falls in older people by about 23%.', d: 'Balance and functional exercise did best in a large review of more than 100 trials.', src: 'Sherrington et al., Cochrane Review, 2019' },
+      { t: 'Elderly care', s: 'Older adults should do balance and strength activities on at least 3 days a week.', d: 'Plus at least 150 minutes of moderate activity each week, if they can.', src: 'WHO guidelines, 2020' },
+      { t: 'Elderly care', s: 'Walking speed says so much about health that it’s been called the “sixth vital sign”.', d: 'Physios time it because a slowing pace can be an early sign that someone needs support.', src: 'Fritz & Lusardi, 2009' },
+      { t: 'Elderly care', s: 'Being able to sit on the floor and get up with little support is linked to longer life in adults over 50.', d: 'In a study of 2,002 adults aged 51 to 80, each extra point on the sit-and-rise test meant 21% better survival.', src: 'de Brito et al., European Journal of Preventive Cardiology, 2012' },
+      { t: 'Breathing', s: 'Your diaphragm does most of the work of breathing when you’re at rest.', d: 'Physios teach belly breathing to help people breathe more easily after illness or surgery.', src: 'Respiratory physiology' },
+      { t: 'Physio tip', s: 'There’s no single perfect posture. The best posture is your next one, so change positions often.', d: 'Your body likes variety. Sitting still in any position for hours is what tends to cause stiffness.', src: 'Physiotherapy practice' },
+      { t: 'History', s: 'World Physiotherapy Day is 8 September, the day World Physiotherapy was founded in 1951.', d: 'Physiotherapists around the world use the day to show how movement keeps people well and independent.', src: 'World Physiotherapy' },
+      { t: 'History', s: 'Modern physiotherapy traces back to Per Henrik Ling, who founded a gymnastics institute in Stockholm in 1813.', d: 'Its graduates were called “medical gymnasts”, and over time the title became physiotherapist.', src: 'Karolinska Institutet' },
+      { t: 'History', s: 'In 1894, four British nurses founded the society that became the Chartered Society of Physiotherapy.', d: 'They wanted massage and exercise therapy to be recognised as a proper, trained profession.', src: 'Chartered Society of Physiotherapy' }
+    ];
+
+    /* Ticker */
+    var ticker = $('ticker'), tkTrack = $('tkTrack'), tkPause = $('tkPause'), dyk = $('dyk');
+    var tkOrder = shuffle(FACTS.map(function (_, i) { return i; })), stillIdx = 0, dykIndex = -1, dykReturn = null;
+    function factBtn(i, copy) {
+      return '<button type="button" class="tk-fact" data-i="' + i + '"' + (copy ? ' tabindex="-1"' : '') + '>' + esc(FACTS[i].s) + '</button>' +
+        (reduceMotion ? '' : '<svg class="tk-sep" viewBox="0 0 40 16" aria-hidden="true"><use href="#i-bone"/></svg>');
+    }
+    function buildTicker() {
+      if (reduceMotion) { tkTrack.classList.add('still'); tkTrack.innerHTML = factBtn(tkOrder[stillIdx % tkOrder.length]); return; }
+      var a = tkOrder.map(function (i) { return factBtn(i); }).join(''), b = tkOrder.map(function (i) { return factBtn(i, true); }).join('');
+      tkTrack.innerHTML = '<div class="tk-set">' + a + '</div><div class="tk-set" aria-hidden="true">' + b + '</div>';
+      var w = tkTrack.firstChild.getBoundingClientRect().width;
+      tkTrack.style.animationDuration = Math.max(60, w / 62).toFixed(1) + 's';
+    }
+    function showTicker() {
+      if (sess('sa-ticker') === 'off') return;
+      if (reduceMotion) { ticker.classList.add('still-mode'); tkPause.setAttribute('aria-label', 'Next fact'); tkPause.removeAttribute('aria-pressed'); }
+      ticker.hidden = false; document.body.classList.add('has-ticker'); buildTicker();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!reduceMotion) { var w = tkTrack.firstChild && tkTrack.firstChild.getBoundingClientRect().width; if (w) tkTrack.style.animationDuration = Math.max(60, w / 62).toFixed(1) + 's'; } });
+    }
+    onIntroDone(function () { setTimeout(showTicker, reduceMotion ? 0 : 700); });
+    function setTkPaused(p) { ticker.classList.toggle('paused', p); tkPause.setAttribute('aria-pressed', String(p)); tkPause.setAttribute('aria-label', p ? 'Play the facts' : 'Pause the facts'); }
+    tkPause.addEventListener('click', function () {
+      if (reduceMotion) { stillIdx++; buildTicker(); return; }
+      setTkPaused(!ticker.classList.contains('paused'));
+    });
+    $('tkClose').addEventListener('click', function () {
+      closeDyk(false); ticker.hidden = true; document.body.classList.remove('has-ticker'); sess('sa-ticker', 'off');
+      toast('Facts bar hidden. It’ll be back on your next visit.');
+    });
+    tkTrack.addEventListener('click', function (e) { var b = e.target.closest('.tk-fact'); if (b) openDyk(+b.dataset.i, b); });
+    $('tkLabel').addEventListener('click', function () { openDyk(tkOrder[Math.floor(Math.random() * tkOrder.length)], this); });
+    function openDyk(i, opener) {
+      dykIndex = i; var f = FACTS[i];
+      $('dykTag').textContent = f.t; $('dykText').textContent = f.s; $('dykDetail').textContent = f.d; $('dykSrc').textContent = f.src;
+      $('dykCount').textContent = 'Fact ' + (tkOrder.indexOf(i) + 1) + ' of ' + FACTS.length;
+      $('dykShare').href = shareUrl('Did you know? ' + f.s + '\n(Fun fact from Dr. Sagar Awasthy, physiotherapist in Surat)');
+      if (dyk.hidden) { dykReturn = opener || document.activeElement; dyk.hidden = false; ticker.classList.add('held'); }
+      else flash(dyk.querySelector('.dyk-body'), 'dyk-pop');
+      dyk.focus({ preventScroll: true });
+    }
+    function closeDyk(restore) {
+      if (dyk.hidden) return; dyk.hidden = true; ticker.classList.remove('held');
+      if (restore !== false && dykReturn && dykReturn.focus && document.contains(dykReturn)) dykReturn.focus({ preventScroll: true });
+    }
+    $('dykClose').addEventListener('click', function () { closeDyk(); });
+    $('dykNext').addEventListener('click', function () { openDyk(tkOrder[(tkOrder.indexOf(dykIndex) + 1) % tkOrder.length]); });
+    document.addEventListener('click', function (e) { if (!dyk.hidden && !dyk.contains(e.target) && !ticker.contains(e.target)) closeDyk(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !dyk.hidden) { closeDyk(); } });
+
+    /* ================= Steady! balance game ================= */
+    var steadyBusy = function () { return false; };
+    (function () {
+      var stage = $('stStage'), cv = $('stCanvas');
+      if (!stage || !cv || !cv.getContext) return;
+      var ctx = cv.getContext('2d');
+      var LEVEL_SECS = 8, FALL = .6, DAMP = 2.2, PUSH = 2.0, RAMP = 6;
+      var LEVELS = [
+        { name: 'Feet together', g: 1.15, noise: .12, tip: 'Even standing still, you sway a little. Your ankles make tiny corrections all the time.' },
+        { name: 'One foot', g: 1.5, noise: .18, one: true, tip: 'On one foot your base of support is much smaller, so every sway counts more. Watch out for surprises!' },
+        { name: 'Eyes closed', g: 1.7, noise: .2, one: true, dark: true, tip: 'Eyes closed: no sway meter now. Your inner ear and the sensors in your feet do all the work. That’s why a night light helps prevent falls.' },
+        { name: 'Soft cushion', g: 1.9, noise: .4, one: true, cushion: true, tip: 'A soft surface muffles the signals from your feet, so balance gets harder.' },
+        { name: 'Head turns', g: 2.1, noise: .24, one: true, head: true, tip: 'Turning your head challenges your inner ear, your built-in balance sensor.' },
+        { name: 'Real life', g: 2.3, noise: .26, one: true, events: true, tip: 'Pets, wet floors and sudden stops: real life tests your reactions. Strength and balance training help you recover.' }
+      ];
+      var EVENTS = ['A puppy runs past!', 'Wet floor!', 'The bus brakes!', 'Surprise hug!', 'Slippery chappal!', 'Mosquito attack!', 'Doorbell!', 'Loose rug!', 'Cricket ball!'];
+      var W = 0, H = 0, S = 1, state = 'ready', th = 0, om = 0, t = 0, last = 0, raf = 0, idleRaf = 0, level = 0;
+      var ev = null, nextEv = 0, fallDir = 1, fallT = 0, banner = null, shake = 0, visible = false;
+      var ph = [Math.random() * 6, Math.random() * 6, Math.random() * 6];
+      var held = { L: false, R: false }, pointers = {}, uCur = 0, tiltU = 0, tiltOn = false, tiltBound = false;
+      var best = parseFloat(store('sa-steady-best')) || 0;
+      var hudTime = $('stTime'), hudBest = $('stBest'), lvlEl = $('stLevel'), tipEl = $('stTip');
+      steadyBusy = function () { return state === 'playing' || state === 'falling'; };
+
+      function showBest() { hudBest.textContent = best ? best.toFixed(1) + ' s' : '–'; }
+      showBest();
+      function cfg() { return LEVELS[Math.min(level, LEVELS.length - 1)]; }
+      function levelName(l) { return l < LEVELS.length ? LEVELS[l].name : 'Real life, faster'; }
+      function size() {
+        var r = stage.getBoundingClientRect(); if (!r.width || !r.height) return;
+        var dpr = Math.min(2, window.devicePixelRatio || 1);
+        W = r.width; H = r.height; S = Math.min(W / 420, H / 320);
+        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        draw(performance.now() / 1000);
+      }
+      function font(px, w) { return (w || 700) + ' ' + Math.round(px) + 'px "Anek Latin", system-ui, sans-serif'; }
+      function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+      function seg(x1, y1, x2, y2) { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+
+      function drawFigure(px, fy, a, now, c, live) {
+        var s = S, one = (state === 'ready') ? false : (state === 'over' || state === 'falling') ? level >= 1 : !!c.one;
+        var leg = 72 * s, torso = 56 * s, hr = 16 * s, lw = 9 * s, arm = 24 * s;
+        var worry = Math.min(1, Math.abs(a) / FALL);
+        ctx.save(); ctx.translate(px, fy); ctx.rotate(a);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#DCE3FF'; ctx.lineWidth = lw;
+        if (one) { seg(0, 0, 0, -leg); seg(3 * s, -leg + 4 * s, 21 * s, -leg + 32 * s); seg(21 * s, -leg + 32 * s, 9 * s, -leg + 54 * s); seg(-7 * s, 0, 8 * s, 0); }
+        else { seg(-9 * s, 0, -5 * s, -leg); seg(9 * s, 0, 5 * s, -leg); seg(-16 * s, 0, -6 * s, 0); seg(6 * s, 0, 16 * s, 0); }
+        ctx.translate(0, -leg);
+        if (state !== 'over') ctx.rotate(Math.max(-.4, Math.min(.4, -a * .55)));
+        var sh = -torso + 10 * s, flail = live ? Math.sin(now * 15) * worry * .3 : 0, base = .22 + worry * 1.4;
+        if (state === 'over') base = 1.1;
+        ctx.lineWidth = lw * .85;
+        [[-1, base + (a > 0 ? worry * .5 : 0) + flail], [1, base + (a < 0 ? worry * .5 : 0) - flail]].forEach(function (p) {
+          var sd = p[0], ang = p[1], x0 = sd * 9 * s, ex = x0 + sd * Math.sin(ang) * arm, ey = sh + Math.cos(ang) * arm, a2 = ang + .3 + worry * .45;
+          seg(x0, sh, ex, ey); seg(ex, ey, ex + sd * Math.sin(a2) * arm, ey + Math.cos(a2) * arm);
+        });
+        ctx.strokeStyle = '#F2A93B'; ctx.lineWidth = 20 * s; seg(0, -4 * s, 0, -torso + 12 * s);
+        var hy = -torso - hr + 2 * s, hx = (live && c.head && state === 'playing') ? Math.sin(now * 2.3) * 5 * s : 0;
+        ctx.fillStyle = '#FDE7CF'; ctx.beginPath(); ctx.arc(0, hy, hr, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#121A44'; ctx.beginPath(); ctx.arc(0, hy, hr + .5, Math.PI * 1.08, Math.PI * 1.92); ctx.lineTo(0, hy - hr * .35); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#121A44'; ctx.fillStyle = '#121A44'; ctx.lineWidth = 2.2 * s;
+        var eyesShut = (live && c.dark && state === 'playing') || state === 'over';
+        [-6, 6].forEach(function (ex) {
+          if (eyesShut) { ctx.beginPath(); ctx.arc(hx + ex * s, hy + 1 * s, 2.6 * s, Math.PI * .1, Math.PI * .9); ctx.stroke(); }
+          else { ctx.beginPath(); ctx.arc(hx + ex * s, hy + 1 * s, (2 + worry * .9) * s, 0, Math.PI * 2); ctx.fill(); }
+        });
+        if (state === 'over') { ctx.beginPath(); ctx.moveTo(hx - 5 * s, hy + 9 * s); ctx.quadraticCurveTo(hx - 2 * s, hy + 6 * s, hx, hy + 9 * s); ctx.quadraticCurveTo(hx + 2 * s, hy + 12 * s, hx + 5 * s, hy + 9 * s); ctx.stroke(); }
+        else if (worry < .35) { ctx.beginPath(); ctx.arc(hx, hy + 4 * s, 5.5 * s, Math.PI * .18, Math.PI * .82); ctx.stroke(); }
+        else if (worry < .7) seg(hx - 4 * s, hy + 9 * s, hx + 4 * s, hy + 9 * s);
+        else { ctx.beginPath(); ctx.arc(hx, hy + 9 * s, 3 * s, 0, Math.PI * 2); ctx.stroke(); }
+        if (worry > .62 && state !== 'over') { var sx = (a > 0 ? -1 : 1) * (hr + 3 * s); ctx.fillStyle = '#7FD3FF'; ctx.beginPath(); ctx.moveTo(sx, hy - 9 * s); ctx.quadraticCurveTo(sx + 4 * s, hy - 2 * s, sx, hy); ctx.quadraticCurveTo(sx - 4 * s, hy - 2 * s, sx, hy - 9 * s); ctx.fill(); }
+        if (state === 'over') {
+          ctx.fillStyle = '#F7C25E';
+          for (var k = 0; k < 3; k++) { var aa = k * 2.1 + .4, sx2 = Math.cos(aa) * (hr + 10 * s), sy2 = hy + Math.sin(aa) * 7 * s - hr - 2 * s; star(sx2, sy2, 4.5 * s); }
+        }
+        ctx.restore();
+      }
+      function star(x, y, r) { ctx.beginPath(); for (var i = 0; i < 10; i++) { var rad = i % 2 ? r * .45 : r, an = i * Math.PI / 5 - Math.PI / 2; ctx.lineTo(x + Math.cos(an) * rad, y + Math.sin(an) * rad); } ctx.closePath(); ctx.fill(); }
+      function drawMeter() {
+        var s = S, w = 170 * s, h = 10 * s, x = W / 2 - w / 2, y = 26 * s;
+        var gr = ctx.createLinearGradient(x, 0, x + w, 0);
+        gr.addColorStop(0, '#E5484D'); gr.addColorStop(.22, '#F2A93B'); gr.addColorStop(.4, '#4ADE80'); gr.addColorStop(.6, '#4ADE80'); gr.addColorStop(.78, '#F2A93B'); gr.addColorStop(1, '#E5484D');
+        ctx.globalAlpha = .9; rr(x, y, w, h, h / 2); ctx.fillStyle = gr; ctx.fill(); ctx.globalAlpha = 1;
+        var m = W / 2 + Math.max(-1, Math.min(1, th / FALL)) * w / 2;
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(m, y + h + 2 * s); ctx.lineTo(m - 7 * s, y + h + 13 * s); ctx.lineTo(m + 7 * s, y + h + 13 * s); ctx.closePath(); ctx.fill();
+        ctx.font = font(12 * s, 600); ctx.fillStyle = 'rgba(229,234,252,.7)'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText('Sway', W / 2, y - 6 * s);
+      }
+      function drawEvent() {
+        var s = S, k = Math.min(1, (t - ev.t0) / .2), fromLeft = ev.dir > 0;
+        ctx.font = font(15 * s, 700);
+        var tw = ctx.measureText(ev.label).width, aw = 12 * s, pw = tw + 30 * s + aw, phh = 34 * s;
+        var x = fromLeft ? 12 * s : W - 12 * s - pw, y = H * .4;
+        var blink = (!ev.done && Math.floor((t - ev.t0) * 8) % 2 === 0) ? 1 : .82;
+        ctx.globalAlpha = k * blink; rr(x, y, pw, phh, phh / 2); ctx.fillStyle = '#F2A93B'; ctx.fill();
+        ctx.fillStyle = '#121A44'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+        var ty = y + phh / 2 + 1;
+        if (fromLeft) { ctx.fillText(ev.label, x + 13 * s, ty); arrow(x + pw - 13 * s - aw, ty, aw, 1); }
+        else { arrow(x + 13 * s, ty, aw, -1); ctx.fillText(ev.label, x + 17 * s + aw, ty); }
+        ctx.globalAlpha = 1; ctx.textBaseline = 'alphabetic';
+      }
+      function arrow(x, y, w, dir) { ctx.beginPath(); if (dir > 0) { ctx.moveTo(x, y - w * .55); ctx.lineTo(x + w, y); ctx.lineTo(x, y + w * .55); } else { ctx.moveTo(x + w, y - w * .55); ctx.lineTo(x, y); ctx.lineTo(x + w, y + w * .55); } ctx.closePath(); ctx.fill(); }
+      function drawBanner() {
+        var s = S, age = t - banner.t0; if (age > 1.9) { banner = null; return; }
+        var al = age < .2 ? age / .2 : age > 1.5 ? (1.9 - age) / .4 : 1;
+        ctx.globalAlpha = al; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = '#F7C25E'; ctx.font = font(32 * s, 800); ctx.fillText(banner.a, W / 2, 84 * s + (1 - al) * 8 * s);
+        ctx.fillStyle = '#FFFFFF'; ctx.font = font(17 * s, 600); ctx.fillText(banner.b, W / 2, 106 * s + (1 - al) * 8 * s);
+        ctx.globalAlpha = 1;
+      }
+      function drawMat(px, fy) {
+        var s = S, k = state === 'over' ? 1 : Math.min(1, fallT / .3), e = 1 - Math.pow(1 - k, 3);
+        var mw = 170 * s, mh = 15 * s, target = px + fallDir * 92 * s - mw / 2, from = fallDir > 0 ? W + 10 : -mw - 10, x = from + (target - from) * e;
+        rr(x, fy - mh + 2 * s, mw, mh, 7 * s); ctx.fillStyle = '#3148BC'; ctx.fill();
+        rr(x, fy - mh + 2 * s, mw, 5 * s, 3 * s); ctx.fillStyle = '#6A80EA'; ctx.fill();
+        ctx.font = font(11 * s, 700); ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('Soft mat', x + mw / 2, fy - mh / 2 + 4 * s); ctx.textBaseline = 'alphabetic';
+      }
+      function draw(now) {
+        if (!W) return;
+        var s = S, px = W / 2, fy = H * .88, c = cfg(), live = state === 'playing' || state === 'falling' || state === 'paused', dark = live && c.dark && state !== 'falling';
+        var dpr = cv.width / W; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (shake > 0 && !reduceMotion) ctx.translate((Math.random() - .5) * 9 * shake, (Math.random() - .5) * 6 * shake);
+        ctx.clearRect(-20, -20, W + 40, H + 40);
+        var fl = ctx.createLinearGradient(0, fy, 0, H); fl.addColorStop(0, 'rgba(175,192,255,.12)'); fl.addColorStop(1, 'rgba(175,192,255,0)');
+        ctx.fillStyle = fl; ctx.fillRect(0, fy, W, H - fy);
+        ctx.strokeStyle = 'rgba(175,192,255,.1)'; ctx.lineWidth = 1;
+        for (var x = -7; x <= 7; x++) seg(px + x * 54 * s, fy, px + x * 104 * s, H + 4);
+        ctx.strokeStyle = 'rgba(175,192,255,.38)'; ctx.lineWidth = 2; seg(0, fy, W, fy);
+        var sp = ctx.createRadialGradient(px, fy, 2, px, fy, 120 * s); sp.addColorStop(0, 'rgba(247,194,94,.28)'); sp.addColorStop(1, 'rgba(247,194,94,0)');
+        ctx.fillStyle = sp; ctx.beginPath(); ctx.ellipse(px, fy, 120 * s, 22 * s, 0, 0, Math.PI * 2); ctx.fill();
+        if (state === 'falling' || state === 'over') drawMat(px, fy);
+        var lift = 0;
+        if (live && c.cushion) { lift = 11 * s; rr(px - 44 * s, fy - 13 * s, 88 * s, 15 * s, 7 * s); ctx.fillStyle = '#7C8FE6'; ctx.fill(); rr(px - 44 * s, fy - 13 * s, 88 * s, 5 * s, 3 * s); ctx.fillStyle = '#A9B8F5'; ctx.fill(); }
+        if (dark) { ctx.fillStyle = 'rgba(5,8,28,.66)'; ctx.fillRect(0, 0, W, H); }
+        var a = state === 'ready' ? (reduceMotion ? 0 : .07 * Math.sin(now * 1.4)) : th;
+        drawFigure(px, fy - lift, a, now, c, live);
+        if (live && !dark && state !== 'falling') drawMeter();
+        if (dark && state === 'playing') { ctx.font = font(13 * s, 600); ctx.fillStyle = 'rgba(229,234,252,.8)'; ctx.textAlign = 'center'; ctx.fillText('Eyes closed: no sway meter', W / 2, 32 * s); }
+        if (ev && state === 'playing') drawEvent();
+        if (banner && live) drawBanner();
+      }
+
+      function onLevel() {
+        var c = cfg(), name = levelName(level);
+        banner = { a: 'Level ' + (level + 1), b: name, t0: t };
+        lvlEl.textContent = 'Level ' + (level + 1) + ': ' + name; flash(lvlEl, 'st-pop');
+        if (level < LEVELS.length) tipEl.textContent = c.tip;
+        $('stSr').textContent = 'Level ' + (level + 1) + ': ' + name;
+      }
+      function step(dt) {
+        t += dt;
+        var lv = Math.floor(t / LEVEL_SECS); if (lv !== level) { level = lv; onLevel(); }
+        var c = cfg(), g = c.g + Math.max(0, level - (LEVELS.length - 1)) * .4;
+        var u = (held.R ? 1 : 0) - (held.L ? 1 : 0); for (var k in pointers) u += pointers[k];
+        if (tiltOn) u += tiltU;
+        u = Math.max(-1, Math.min(1, u)); uCur += Math.max(-RAMP * dt, Math.min(RAMP * dt, u - uCur));
+        var n = c.noise * (Math.sin(1.7 * t + ph[0]) + .6 * Math.sin(3.3 * t + ph[1]) + .35 * Math.sin(5.9 * t + ph[2]));
+        if (c.head) n += .35 * Math.sin(2.3 * t);
+        var acc = g * Math.sin(th) - DAMP * om + uCur * PUSH + n;
+        om += acc * dt; th += om * dt;
+        if (level >= 1 && !ev && t >= nextEv) ev = { label: EVENTS[Math.floor(Math.random() * EVENTS.length)], dir: Math.random() < .5 ? -1 : 1, t0: t, hit: t + .9, done: false, p: (c.events ? .55 : .4) + Math.random() * .3 };
+        if (ev) {
+          if (!ev.done && t >= ev.hit) { ev.done = true; om += ev.dir * ev.p; shake = .3; }
+          if (t > ev.hit + .7) { ev = null; nextEv = t + (c.events ? 2 + Math.random() * 1.6 : 3.4 + Math.random() * 2.4); }
+        }
+        if (Math.abs(th) > FALL) { state = 'falling'; fallDir = th > 0 ? 1 : -1; fallT = 0; ev = null; held.L = held.R = false; pointers = {}; $$('.st-pad.on').forEach(function (b) { b.classList.remove('on'); }); }
+        hudTime.textContent = t.toFixed(1);
+      }
+      function loop(nowMs) {
+        var now = nowMs / 1000, dt = last ? Math.min(.05, now - last) : 0; last = now;
+        if (state === 'playing') step(dt);
+        else if (state === 'falling') { fallT += dt; om += fallDir * 7 * dt; th += om * dt; if (Math.abs(th) >= 1.48) { th = fallDir * 1.48; om = 0; } }
+        if (shake > 0) shake = Math.max(0, shake - dt);
+        draw(now);
+        if (state === 'falling' && fallT > 1.05) { gameOver(); return; }
+        if (state === 'playing' || state === 'falling') raf = requestAnimationFrame(loop);
+      }
+      function rankFor(sc) { return sc < 10 ? 'Wobbly beginner' : sc < 20 ? 'Steady starter' : sc < 30 ? 'Balance buddy' : sc < 45 ? 'Flamingo mode' : sc < 60 ? 'Balance boss' : 'Dr. Sagar approved'; }
+      function gameOver() {
+        state = 'over'; cancelAnimationFrame(raf); stage.classList.remove('playing'); shake = 0;
+        var sc = Math.round(t * 10) / 10, prev = best, isBest = sc > best, rank = rankFor(sc);
+        if (isBest) { best = sc; store('sa-steady-best', String(best)); showBest(); }
+        hudTime.textContent = sc.toFixed(1);
+        $('stFinal').textContent = sc.toFixed(1); $('stRank').textContent = rank;
+        $('stBestLine').textContent = isBest ? (prev ? 'New personal best!' : 'Your first score. Now beat it!') : 'Your best: ' + best.toFixed(1) + ' s';
+        $('stShare').href = shareUrl('I stayed steady for ' + sc.toFixed(1) + ' seconds on Dr. Sagar’s balance game. Rank: ' + rank + '. Can you beat me?');
+        $('stOver').hidden = false; draw(performance.now() / 1000);
+        tipEl.textContent = 'Try it for real while holding a kitchen counter: stand on one foot. In one study, adults under 40 averaged about 45 seconds, and people in their 70s about 22 (Springer et al., 2007).';
+        $('stBook').hidden = false;
+        $('stSr').textContent = 'Game over. You stayed steady for ' + sc.toFixed(1) + ' seconds. Rank: ' + rank + '.';
+        $('stAgain').focus({ preventScroll: true });
+        if (isBest && sc >= 10) { var r = stage.getBoundingClientRect(); boneBurst(r.left + r.width / 2, r.top + r.height * .3, 30); }
+      }
+      function start() {
+        state = 'playing'; th = (Math.random() < .5 ? -1 : 1) * .02; om = 0; t = 0; level = 0; ev = null; nextEv = LEVEL_SECS + 1.2; fallT = 0; shake = 0;
+        held.L = held.R = false; pointers = {}; uCur = 0; ph = [Math.random() * 6, Math.random() * 6, Math.random() * 6];
+        banner = { a: 'Level 1', b: LEVELS[0].name, t0: 0 };
+        $('stReady').hidden = true; $('stOver').hidden = true; $('stPaused').hidden = true; $('stBook').hidden = true;
+        stage.classList.add('playing'); lvlEl.textContent = 'Level 1: ' + LEVELS[0].name; tipEl.textContent = LEVELS[0].tip; hudTime.textContent = '0.0';
+        $('stSr').textContent = 'Game started. Level 1: feet together.';
+        stopIdle(); cancelAnimationFrame(raf); last = 0; raf = requestAnimationFrame(loop);
+      }
+      function pause() {
+        if (state !== 'playing') return; state = 'paused'; cancelAnimationFrame(raf);
+        held.L = held.R = false; pointers = {}; uCur = 0; $$('.st-pad.on').forEach(function (b) { b.classList.remove('on'); });
+        $('stPaused').hidden = false; draw(performance.now() / 1000);
+      }
+      function resume() { if (state !== 'paused') return; state = 'playing'; $('stPaused').hidden = true; last = 0; raf = requestAnimationFrame(loop); }
+      function idle(nowMs) { draw(nowMs / 1000); idleRaf = requestAnimationFrame(idle); }
+      function startIdle() { if (reduceMotion || idleRaf || state !== 'ready' || !visible) return; idleRaf = requestAnimationFrame(idle); }
+      function stopIdle() { cancelAnimationFrame(idleRaf); idleRaf = 0; }
+
+      $('stKeys').textContent = window.matchMedia('(pointer: coarse)').matches ? 'Hold the left or right side of the game, or use the buttons below.' : 'Use the ← and → keys, or click and hold either side.';
+      $('stStart').addEventListener('click', start);
+      $('stAgain').addEventListener('click', start);
+      $('stResume').addEventListener('click', resume);
+      $('stBook').addEventListener('click', function () { bookFor('Elderly care & balance'); });
+      stage.addEventListener('pointerdown', function (e) {
+        if (state !== 'playing' || e.target.closest('.st-screen')) return;
+        var r = stage.getBoundingClientRect(); pointers['s' + e.pointerId] = (e.clientX - r.left) < r.width / 2 ? -1 : 1;
+        try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+        e.preventDefault();
+      });
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (ty) { stage.addEventListener(ty, function (e) { delete pointers['s' + e.pointerId]; }); });
+      stage.addEventListener('contextmenu', function (e) { if (state === 'playing') e.preventDefault(); });
+      function pad(btn, dir) {
+        var key = dir < 0 ? 'L' : 'R';
+        btn.addEventListener('pointerdown', function (e) {
+          e.preventDefault(); if (state !== 'playing') return;
+          pointers['p' + e.pointerId] = dir; btn.classList.add('on');
+          try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+        });
+        ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (ty) { btn.addEventListener(ty, function (e) { delete pointers['p' + e.pointerId]; btn.classList.remove('on'); }); });
+        btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+        btn.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && state === 'playing') { e.preventDefault(); held[key] = true; btn.classList.add('on'); } });
+        btn.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') { held[key] = false; btn.classList.remove('on'); } });
+        btn.addEventListener('blur', function () { held[key] = false; btn.classList.remove('on'); });
+      }
+      pad($('stLeft'), -1); pad($('stRight'), 1);
+      document.addEventListener('keydown', function (e) {
+        if (state !== 'playing' || isTyping(e.target)) return;
+        var k = e.key;
+        if (k === 'ArrowLeft' || k === 'a' || k === 'A') { held.L = true; e.preventDefault(); }
+        else if (k === 'ArrowRight' || k === 'd' || k === 'D') { held.R = true; e.preventDefault(); }
+        else if (k === 'p' || k === 'P' || k === 'Escape') { e.preventDefault(); pause(); $('stResume').focus({ preventScroll: true }); }
+      });
+      document.addEventListener('keyup', function (e) {
+        var k = e.key;
+        if (k === 'ArrowLeft' || k === 'a' || k === 'A') held.L = false;
+        if (k === 'ArrowRight' || k === 'd' || k === 'D') held.R = false;
+      });
+      if ('DeviceOrientationEvent' in window && window.matchMedia('(pointer: coarse)').matches) $('stTiltWrap').hidden = false;
+      $('stTilt').addEventListener('change', function () {
+        var box = this;
+        if (!box.checked) { tiltOn = false; tiltU = 0; return; }
+        function on() {
+          tiltOn = true;
+          if (tiltBound) return; tiltBound = true;
+          window.addEventListener('deviceorientation', function (e) {
+            if (e.gamma == null) return; var gm = e.gamma;
+            tiltU = Math.abs(gm) < 2 ? 0 : Math.max(-1, Math.min(1, gm / 16));
+          });
+        }
+        if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+          DeviceOrientationEvent.requestPermission().then(function (r) { if (r === 'granted') on(); else box.checked = false; }).catch(function () { box.checked = false; });
+        } else on();
+      });
+      document.addEventListener('visibilitychange', function () { if (document.hidden) pause(); });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          visible = es[0].isIntersecting;
+          if (visible) startIdle(); else { stopIdle(); pause(); }
+        }, { threshold: .2 }).observe(stage);
+      } else visible = true;
+      if ('ResizeObserver' in window) new ResizeObserver(function () { size(); }).observe(stage);
+      else addEventListener('resize', size);
+      size();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+      window.__steady = { get state() { return state; }, get theta() { return th; }, get time() { return t; }, get level() { return level; }, get input() { return uCur; }, get omega() { return om; } };
+    })();
+
+    /* ================= Myth or fact ================= */
+    (function () {
+      var deck = $('mfDeck'); if (!deck) return;
+      var CARDS = [
+        { q: 'Bed rest is the best treatment for new back pain.', fact: false, e: 'For most new back pain, staying gently active helps you recover faster than resting in bed.' },
+        { q: 'Cracking your knuckles causes arthritis.', fact: false, e: 'Studies, including one doctor’s 50-year experiment on his own left hand, found no link.' },
+        { q: 'People in their 80s and 90s can still build strength.', fact: true, e: 'Frail adults aged 86 to 96 nearly tripled their leg strength in 8 weeks of strength training.' },
+        { q: 'After a stroke, all recovery stops at 6 months.', fact: false, e: 'Recovery is fastest early on, but many people keep improving for years with regular, focused practice.' },
+        { q: 'Exercise can help people with Parkinson’s move better.', fact: true, e: 'Exercise and cueing strategies can help walking, balance and everyday movement.' },
+        { q: 'If you have knee arthritis, you should avoid exercise.', fact: false, e: 'Exercise is a core treatment for knee arthritis. Strong thigh muscles help support and protect the joint.' },
+        { q: 'A disc bulge on your MRI always explains your back pain.', fact: false, e: 'Disc bulges show up in about 30% of 20-year-olds who have no back pain at all.' },
+        { q: 'Turning a bedridden patient regularly helps prevent pressure sores.', fact: true, e: 'Changing position takes pressure off bony areas like the heels, hips and lower back.' },
+        { q: 'Falls are just a normal part of getting older.', fact: false, e: 'Falls are common but not inevitable. Exercise cuts the rate of falls in older people by about 23%.' },
+        { q: 'Physiotherapy only works if it hurts.', fact: false, e: 'Some effort and mild discomfort can be normal, but sharp or worsening pain is a signal to adjust, not push through.' },
+        { q: 'Walking can help keep low back pain away.', fact: true, e: 'In a 2024 trial, a walking programme nearly doubled the time before back pain came back.' },
+        { q: 'Muscles can shrink fast during bed rest.', fact: true, e: 'Healthy older adults lost about 1 kg of leg muscle after just 10 days in bed.' },
+        { q: 'You should sit perfectly upright at 90 degrees all day.', fact: false, e: 'No single posture is perfect. Moving and changing position often matters more.' }
+      ];
+      var ROUND = 10, order = [], idx = 0, score = 0, streak = 0, answered = false, card = null, drag = null;
+      var prog = $('mfProgress'), scoreEl = $('mfScore'), streakEl = $('mfStreak'), bMyth = $('mfMyth'), bFact = $('mfFact'), sr = $('mfSr');
+      function meta() { scoreEl.textContent = 'Score ' + score; streakEl.textContent = streak >= 2 ? streak + ' in a row!' : ''; }
+      function newRound() { order = shuffle(CARDS.map(function (_, k) { return k; })).slice(0, ROUND); idx = 0; score = 0; streak = 0; render(true); }
+      function render(focusIt) {
+        var hadFocus = deck.contains(document.activeElement) || focusIt === 'force';
+        deck.innerHTML = '';
+        if (idx >= order.length) { renderEnd(); return; }
+        for (var b = Math.min(2, order.length - idx - 1); b >= 1; b--) { var bc = document.createElement('div'); bc.className = 'mf-card mf-back' + b; bc.setAttribute('aria-hidden', 'true'); deck.appendChild(bc); }
+        card = document.createElement('div'); card.className = 'mf-card mf-top'; card.tabIndex = 0;
+        card.setAttribute('role', 'group'); card.setAttribute('aria-label', 'Statement ' + (idx + 1) + ' of ' + order.length + '. Press the left arrow for myth or the right arrow for fact.');
+        card.innerHTML = '<span class="mf-stamp mf-stamp-fact" aria-hidden="true">Fact</span><span class="mf-stamp mf-stamp-myth" aria-hidden="true">Myth</span><p class="mf-q">' + esc(CARDS[order[idx]].q) + '</p><p class="mf-hint">Swipe it, or tap a button below.</p>';
+        deck.appendChild(card); answered = false; bMyth.disabled = bFact.disabled = false;
+        prog.textContent = (idx + 1) + ' of ' + order.length; meta();
+        bind(card);
+        if (!reduceMotion && card.animate && focusIt !== true) card.animate([{ transform: 'translateY(16px) scale(.96)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' });
+        if (hadFocus) card.focus({ preventScroll: true });
+      }
+      function answer(sayFact) {
+        if (answered || !card) return; answered = true; bMyth.disabled = bFact.disabled = true;
+        var c = CARDS[order[idx]], right = sayFact === c.fact;
+        if (right) { score++; streak++; } else streak = 0;
+        meta();
+        card.classList.remove('dragging'); card.style.transform = ''; card.style.removeProperty('--fact'); card.style.removeProperty('--myth');
+        card.classList.add('revealed', right ? 'right' : 'wrong'); card.dataset.dir = sayFact ? '1' : '-1';
+        var verdict = (right ? 'Correct! ' : 'Not quite. ') + 'It’s a ' + (c.fact ? 'fact' : 'myth') + '.';
+        card.innerHTML = '<p class="mf-verdict">' + verdict + '</p><p class="mf-q mf-small">' + esc(c.q) + '</p><p class="mf-exp">' + esc(c.e) + '</p><button type="button" class="btn btn-primary btn-sm mf-next">' + (idx + 1 < order.length ? 'Next statement' : 'See my score') + '</button>';
+        if (!reduceMotion && card.animate) card.animate([{ transform: 'rotateY(80deg)', opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 280, easing: 'cubic-bezier(.22,1,.36,1)' });
+        var nx = card.querySelector('.mf-next'); nx.addEventListener('click', next); nx.focus({ preventScroll: true });
+        sr.textContent = verdict + ' ' + c.e;
+        if (right && streak >= 3 && streak % 3 === 0) { var r = card.getBoundingClientRect(); boneBurst(r.left + r.width / 2, r.top + 30, 18); }
+      }
+      function next() {
+        var dir = +card.dataset.dir || 1, old = card; idx++;
+        if (!reduceMotion && old.animate) {
+          var an = old.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateX(' + dir * 110 + '%) rotate(' + dir * 16 + 'deg)', opacity: 0 }], { duration: 280, easing: 'ease-in', fill: 'forwards' });
+          an.onfinish = function () { render('force'); };
+        } else render('force');
+      }
+      function renderEnd() {
+        card = null; bMyth.disabled = bFact.disabled = true; prog.textContent = 'Round complete'; streakEl.textContent = '';
+        var rank = score === order.length ? 'Myth buster supreme' : score >= 8 ? 'Physio brain' : score >= 5 ? 'Getting there' : 'Myth magnet';
+        var end = document.createElement('div'); end.className = 'mf-card mf-end'; end.tabIndex = -1;
+        end.innerHTML = '<p class="mf-endscore"><b>' + score + '</b>/' + order.length + '</p><p class="mf-rank">' + rank + '</p><p class="mf-exp">' + (score >= 8 ? 'You think like a physio. Share it and see who can beat you.' : 'Every myth you bust is one less thing holding someone back. Have another go!') + '</p><div class="mf-endbtns"><button type="button" class="btn btn-mari btn-sm" id="mfAgain">Play again</button><a class="btn btn-ghost btn-sm" id="mfShare" target="_blank" rel="noopener noreferrer">Share my score</a></div>';
+        deck.appendChild(end);
+        $('mfAgain').addEventListener('click', function () { newRound(); var c = deck.querySelector('.mf-top'); if (c) c.focus({ preventScroll: true }); });
+        $('mfShare').href = shareUrl('I scored ' + score + '/' + order.length + ' on Dr. Sagar’s Myth or Fact physio quiz (' + rank + '). Your turn!');
+        sr.textContent = 'Round complete. You scored ' + score + ' out of ' + order.length + '. ' + rank + '.';
+        end.focus({ preventScroll: true });
+        if (score >= 8) { var r = end.getBoundingClientRect(); boneBurst(r.left + r.width / 2, r.top + 40, 30); }
+      }
+      function bind(el) {
+        el.addEventListener('pointerdown', function (e) {
+          if (answered || e.button > 0 || e.target.closest('button')) return;
+          drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, dx: 0, moved: false };
+        });
+        el.addEventListener('pointermove', function (e) {
+          if (!drag || drag.id !== e.pointerId || answered) return;
+          var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+          if (!drag.moved) {
+            if (Math.abs(dx) < 8) return;
+            if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+            drag.moved = true; el.classList.add('dragging'); try { el.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+          drag.dx = dx;
+          el.style.transform = 'translateX(' + dx + 'px) rotate(' + (dx / 18) + 'deg)';
+          el.style.setProperty('--fact', Math.max(0, Math.min(1, dx / 100)));
+          el.style.setProperty('--myth', Math.max(0, Math.min(1, -dx / 100)));
+        });
+        function end(e) {
+          if (!drag || drag.id !== e.pointerId) return;
+          var dx = drag.dx, moved = drag.moved; drag = null;
+          el.classList.remove('dragging'); el.style.setProperty('--fact', 0); el.style.setProperty('--myth', 0);
+          if (moved && Math.abs(dx) > 90) answer(dx > 0); else el.style.transform = '';
+        }
+        el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+        el.addEventListener('keydown', function (e) {
+          if (answered) return;
+          if (e.key === 'ArrowLeft') { e.preventDefault(); answer(false); }
+          else if (e.key === 'ArrowRight') { e.preventDefault(); answer(true); }
+        });
+      }
+      bMyth.addEventListener('click', function () { answer(false); });
+      bFact.addEventListener('click', function () { answer(true); });
+      newRound();
+    })();
+
+    /* ================= Spin a 30-second move ================= */
+    (function () {
+      var reel = $('spReel'); if (!reel) return;
+      var MOVES = [
+        { name: 'Shoulder rolls', tag: 'Sitting or standing', how: 'Roll your shoulders up, back and down in slow, smooth circles.', why: 'Loosens shoulders that stiffen up from sitting and looking at screens.' },
+        { name: 'Chin tucks', tag: 'Sitting', how: 'Gently slide your chin straight back, like making a double chin. Hold for 3 seconds, then relax.', why: 'Works the deep neck muscles that hold your head up.' },
+        { name: 'Ankle pumps', tag: 'Works in bed too', how: 'Point your toes up towards you, then down. Keep going at a steady pace.', why: 'Your calf muscles pump blood back up towards your heart.' },
+        { name: 'Heel raises', tag: 'Standing, with support', how: 'Hold a counter. Rise up onto your toes, then lower slowly.', why: 'Strong calves help your balance and walking.' },
+        { name: 'Sit to stand', tag: 'Chair', how: 'From a sturdy chair, stand up and sit back down slowly. Use your hands if you need to.', why: 'One of the most useful strength moves for everyday life.' },
+        { name: 'March on the spot', tag: 'Standing, with support', how: 'Hold a counter if you need to and lift your knees one at a time.', why: 'Gets your blood moving and practises shifting your weight.' },
+        { name: 'Belly breathing', tag: 'Works in bed too', how: 'Hand on your belly. Breathe in through your nose so it rises, then out slowly through pursed lips.', why: 'Uses your diaphragm and helps breathing feel calmer.' },
+        { name: 'Wall push-ups', tag: 'Standing', how: 'Hands on a wall at shoulder height. Bend your elbows, then push back.', why: 'Builds arm and chest strength without getting down on the floor.' },
+        { name: 'Hand open and close', tag: 'Works in bed too', how: 'Make a gentle fist, then spread your fingers wide. Repeat.', why: 'Keeps your finger joints moving and your hands nimble.' },
+        { name: 'Knee straightening', tag: 'Chair', how: 'Sitting tall, straighten one knee, hold for 3 seconds and lower. Swap legs.', why: 'Strengthens the thigh muscle that supports your knee.' }
+      ];
+      var REPS = 6, current = -1, spinning = false, timer = null, left = 30, C = 2 * Math.PI * 26;
+      var spinBtn = $('spSpin'), go = $('spGo'), ring = $('spRing'), secEl = $('spSec'), countEl = $('spCount');
+      var dayKey = 'sa-moves-' + new Date().toISOString().slice(0, 10), count = parseInt(store(dayKey), 10) || 0;
+      countEl.textContent = count;
+      var html = ''; for (var r = 0; r < REPS; r++) MOVES.forEach(function (m) { html += '<li>' + esc(m.name) + '</li>'; });
+      reel.innerHTML = html;
+      ring.style.strokeDasharray = C.toFixed(2); ring.style.strokeDashoffset = '0';
+      function itemH() { return reel.firstElementChild.getBoundingClientRect().height || 64; }
+      function offset() { var slot = reel.parentNode; return (slot.clientHeight - itemH()) / 2; }
+      function place(i, anim) { reel.style.transition = anim ? 'transform 2s cubic-bezier(.12,.82,.18,1)' : 'none'; reel.style.transform = 'translateY(' + (offset() - i * itemH()).toFixed(1) + 'px)'; }
+      place(0, false);
+      go.disabled = true;
+      function resetTimer() { clearInterval(timer); timer = null; left = 30; secEl.textContent = '30'; ring.style.strokeDashoffset = '0'; go.textContent = 'Start 30 seconds'; }
+      function show(k) {
+        var m = MOVES[k], cardEl = $('spCard'); cardEl.hidden = false;
+        $('spTag').textContent = m.tag; $('spName').textContent = m.name; $('spHow').textContent = m.how; $('spWhy').textContent = m.why;
+        go.disabled = false; resetTimer(); flash(cardEl, 'sp-pop');
+      }
+      spinBtn.addEventListener('click', function () {
+        if (spinning) return; resetTimer();
+        var pick; do { pick = Math.floor(Math.random() * MOVES.length); } while (pick === current);
+        var from = current < 0 ? 0 : current, target = MOVES.length * (REPS - 1) + pick, finished = false;
+        spinning = true; spinBtn.disabled = true;
+        function done() {
+          if (finished) return; finished = true; place(pick, false); current = pick; spinning = false;
+          spinBtn.disabled = false; spinBtn.textContent = 'Spin again'; reel.classList.remove('blur'); show(pick);
+        }
+        if (reduceMotion) { done(); return; }
+        place(from, false); void reel.offsetWidth; place(target, true); reel.classList.add('blur');
+        setTimeout(function () { reel.classList.remove('blur'); }, 1100);
+        reel.addEventListener('transitionend', function te(e) { if (e.propertyName !== 'transform') return; reel.removeEventListener('transitionend', te); done(); });
+        setTimeout(done, 2300);
+      });
+      go.addEventListener('click', function () {
+        if (timer) { clearInterval(timer); timer = null; go.textContent = 'Resume'; return; }
+        if (left <= 0) resetTimer();
+        var end = Date.now() + left * 1000; go.textContent = 'Pause';
+        timer = setInterval(function () {
+          left = Math.max(0, (end - Date.now()) / 1000);
+          secEl.textContent = String(Math.ceil(left)); ring.style.strokeDashoffset = (C * (1 - left / 30)).toFixed(2);
+          if (left <= 0) {
+            clearInterval(timer); timer = null; count++; store(dayKey, String(count)); countEl.textContent = count;
+            secEl.textContent = '✓'; go.textContent = 'Do it again';
+            var b = go.getBoundingClientRect(); boneBurst(b.left + b.width / 2, b.top, 24);
+            toast(count === 1 ? 'First move done today. Your body says thank you!' : count + ' moves today. You’re on a roll!');
+          }
+        }, 100);
+      });
+    })();
+
+    /* ================= Move nudge ================= */
+    (function () {
+      if (sess('sa-nudge') === '1') return;
+      function busy() { return !chat.hidden || !modal.hidden || !dyk.hidden || steadyBusy() || isTyping(document.activeElement) || document.hidden || !toastEl.hidden; }
+      function tryNudge() {
+        if (busy()) { setTimeout(tryNudge, 30000); return; }
+        sess('sa-nudge', '1');
+        toast('You’ve been reading for a few minutes. Physio’s orders: roll your shoulders back 5 times.', [
+          { label: 'Done!', primary: true, fn: function (b) { var r = b.getBoundingClientRect(); boneBurst(r.left + r.width / 2, r.top, 22); setTimeout(function () { toast('Nice one. Your shoulders thank you.'); }, 400); } },
+          { label: 'Later' }
+        ]);
+      }
+      setTimeout(tryNudge, 4 * 60 * 1000);
+    })();
+
+    /* ================= Easter egg ================= */
+    (function () {
+      var buf = '', taps = 0, tapT = 0, logo = document.querySelector('.footer-brand svg');
+      function egg() { boneRain(46); toast('You found the secret skeleton! An adult has 206 bones. That was about 46 of them.'); }
+      document.addEventListener('keydown', function (e) {
+        if (e.ctrlKey || e.metaKey || e.altKey || isTyping(e.target) || !e.key || e.key.length !== 1) return;
+        buf = (buf + e.key.toLowerCase()).slice(-5);
+        if (buf === 'bones') { buf = ''; egg(); }
+      });
+      if (logo) logo.addEventListener('click', function () { var n = Date.now(); taps = n - tapT < 700 ? taps + 1 : 1; tapT = n; if (taps >= 5) { taps = 0; egg(); } });
+    })();
   })();
   </script>
 </body>
